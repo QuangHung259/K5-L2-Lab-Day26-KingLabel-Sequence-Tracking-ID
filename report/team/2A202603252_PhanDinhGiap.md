@@ -27,6 +27,8 @@
   - Cấp mới `gid` 18, 19, 20, 21 (4 Pedestrian xuất hiện từ frame 17–18). Bốn `gid` này đã được ghi vào `SO_ID.csv`.
   - Khối lẻ ở frame 16 mang `gid` 16 (`truncated = có`). Đây là frame gối với Bình, nơi Track `gid` 16 của Bình kết thúc.
 
+- **Việc còn mở theo QC của Bình (`KIEM_CHEO.md`):** `gid` 18–21 có x ≈ 42–49 m, vượt ngưỡng 40 m, và `gid` 20–21 có keyframe dưới 10 điểm LiDAR; `gid` 10 có 7 điểm ở frame 19 và 0 ở frame 20. Tôi sẽ rà lại trên CVAT và quyết định giữ hay bỏ; chưa sửa trong bản nộp này.
+
 ## 4. Bằng chứng
 
 - Bản gốc cá nhân: `nop_bai/p1/goc/5.json`, `nop_bai/p2/goc/5.json`

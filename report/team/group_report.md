@@ -20,15 +20,15 @@ Ghi số dòng trong `khac_biet_p1.csv` và `khac_biet_p2.csv` ở lần ghép �
 
 | Phase | Số dòng bất đồng ban đầu | Số dòng sau khi xử lý | Loại lỗi gặp nhiều nhất |
 |---|---:|---:|---|
-| Phase 1 (`khac_biet_p1.csv`) | 19 (thử ghép đủ 5 tệp, chưa sửa) | 0 (sau khi cả nhóm sửa kích thước ở frame 7 và 11) | Kích thước lệch quá 15% (15/19 dòng, chủ yếu Pedestrian), chỉ một người gán (4/19) |
-| Phase 2 (`khac_biet_p2.csv`) | Xem `khac_biet_p2.csv` sau khi ghép `--track` | 0 | Thiếu hoặc khác `gid` tại frame gối |
+| Phase 1 (`khac_biet_p1.csv`) | 19 (thử ghép đủ 5 tệp, chưa sửa) | Chưa xử lý xong: theo `KIEM_CHEO.md`, frame 11 còn 8 sai khác (1 Truck, 7 Pedestrian lệch kích thước) chờ Hưng và Bình đối chiếu | Kích thước lệch quá 15% (15/19 dòng, chủ yếu Pedestrian), chỉ một người gán (4/19) |
+| Phase 2 (`khac_biet_p2.csv`) | Chưa ghép `--track` (thiếu `nop_bai/p2/nhom.json`); đối chiếu tự động của Bình không thấy sai khác `gid` tại frame 11 và 16 | Chưa ghép chính thức | Thiếu hoặc khác `gid` tại frame gối |
 
 ## 4. Ba ca khó nhất
 
 Nêu 3 trường hợp khó nhất nhóm gặp phải (ghi rõ frame, vật / `gid`, các ý kiến khác nhau, cách nhóm chốt và lý do):
 
 1. Frame 3–7, xe buýt trắng-đỏ cách ~26–28 m: không thuộc 5 lớp. Có ý kiến gán Truck với `uncertain = có`, có ý kiến không gán vì lớp Truck chỉ gồm xe tải và đầu kéo. Nhóm theo guideline, không gán (quyết định #1 trong `QUYET_DINH.md`); xe buýt ở frame 3–7 nên không gán để tránh sai lớp.
-2. `gid` 15 (Car): có ở frame 8–10 (khúc Hưng), vắng ở khúc Bình (11–16), xuất hiện lại từ frame 17 (khúc Giáp). Có thể cấp ID mới cho xe hiện lại, hoặc giữ ID cũ. Nhóm giữ `gid` 15 vì là cùng một xe, để không tách một xe thành hai ID.
+2. `gid` 15 (Car): có ở frame 8–10 (khúc Hưng), vắng ở khúc Bình (11–16), xuất hiện lại từ frame 17 (khúc Giáp). Có thể cấp ID mới cho xe hiện lại, hoặc giữ ID cũ. Nhóm giữ `gid` 15 vì là cùng một xe (Bình ghi nhận ở `KIEM_CHEO.md` đoạn vắng 11–16 có thể do xe ở ~40 m và ít điểm LiDAR), để không tách một xe thành hai ID.
 3. Frame 16–24, nhóm người đi bộ bị che nhiều (21 khối `occlusion = 2`, 4 `gid` mới 18–21 xuất hiện từ frame 17–18): cụm điểm dính nhau, khó tách từng người. Nhóm theo quyết định #4: mỗi người một khối Pedestrian, người bị che đặt `occlusion` tương ứng và giữ `gid` riêng.
 
 ## 5. Tổng hợp đóng góp

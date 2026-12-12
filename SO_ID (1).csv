@@ -1,0 +1,22 @@
+gid,lop,mo_ta,frame_dau,frame_cuoi,nguoi_cap
+1,Car,"xe đỗ trái gần, đuôi quay về xe ghi hình",0,12,1
+2,Car,"xe đỗ trái thứ 2, đầu quay về xe ghi hình",0,20,1
+3,Cyclist,người đạp xe đi ngược chiều làn trái,0,14,1
+4,Pedestrian,nhóm 5 người đi cùng chiều bên phải - người thứ 5 tính từ mép đường,0,4,1
+5,Pedestrian,nhóm 5 người đi cùng chiều bên phải - người thứ 2 tính từ mép đường,0,10,1
+6,Pedestrian,nhóm 5 người đi cùng chiều bên phải - người thứ 4 tính từ mép đường,0,7,1
+7,Pedestrian,nhóm 5 người đi cùng chiều bên phải - người thứ 3 tính từ mép đường,0,9,1
+8,Pedestrian,nhóm 5 người đi cùng chiều bên phải - người thứ 1 tính từ mép đường,0,13,1
+9,Pedestrian,người vỉa hè trái sau dãy xe đỗ (phía ngoài),0,19,1
+10,Pedestrian,người vỉa hè trái sau dãy xe đỗ (phía trong),0,20,1
+11,Pedestrian,nhóm đi ngược chiều bên phải - người sát đường,0,24,1
+12,Pedestrian,nhóm đi ngược chiều bên phải - người ngoài cùng,0,24,1
+13,Van,"van xanh đi ngược chiều, vượt xe ghi hình ~frame 21",3,23,1
+14,Car,"Mercedes đen đỗ trái thứ 3, đầu quay về xe ghi hình",8,24,3
+15,Car,"hatchback tối đỗ trái xa, đuôi quay về xe ghi hình",8,24,3
+16,Pedestrian,"người áo trắng đi cùng chiều bên phải, sau nhóm 5 người",8,16,3
+17,Pedestrian,nhóm đi ngược chiều bên phải - người giữa (thấy rõ từ frame 8),8,24,3
+18,Pedestrian,"người xa gần trạm xe buýt, đi ngược chiều (trong)",17,24,5
+19,Pedestrian,"người xa gần trạm xe buýt, đi ngược chiều (ngoài)",17,23,5
+20,Pedestrian,người đứng sau xe G (bên phải ảnh),18,24,5
+21,Pedestrian,người đứng sau xe G (bên trái ảnh),18,24,5

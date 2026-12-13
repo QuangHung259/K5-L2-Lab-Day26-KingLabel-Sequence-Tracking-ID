@@ -7,29 +7,36 @@
 - Email: -
 - STT trong nhóm (khớp `<số>.json`): 2
 - Khúc phụ trách (frame): 3–7 (gối frame 3 với Long, frame 7 với Hưng)
-- Vai trò trong nhóm: Giữ guideline
+- Vai trò trong nhóm: Giữ guideline, kiểm chéo khúc 7–11 của Hưng
 
 ## 2. Phần việc phụ trách
 
-- Gán cuboid và nối Track cho mọi vật trong khúc frame 3–7.
-- Giữ guideline: chủ trì phần so khi hiệu chỉnh frame 0 và 12, chốt các ca khó và ghi vào `QUYET_DINH.md`.
-- Kiểm chéo khúc 7–11 của Hưng.
-- Phase 2: nhận `gid` của các vật ở frame 3 từ Long, gửi `gid` của các vật ở frame 7 cho Hưng; kiểm các vật bị che rồi hiện lại trên bản ghép `nhom_p2.zip` (Occluded `Q`, Outside `O`).
+- Gán cuboid ở Phase 1 và gộp Track, điền `gid` ở Phase 2 cho khúc frame 3–7; lưu bản gốc tại `nop_bai/p1/goc/2.json`, `nop_bai/p2/goc/2.json` và bản nộp tại `nop_bai/p1/2.json`, `nop_bai/p2/2.json`.
+- Giữ guideline: ghi các ca khó và cách chốt vào `QUYET_DINH.md`, đối chiếu từng khối với `GUIDELINE.md`.
+- Kiểm chéo khúc 7–11 của Hưng (STT 3) tại frame gối 7, ghi kết quả vào `KIEM_CHEO.md`.
 
 ## 3. Đóng góp cụ thể
 
-- **Hiệu chỉnh (frame 0 và 12):** _(Ngọc tự ghi: số vật mỗi người gán, các điểm khác nhau đã chốt)_
-- **Phase 1 (cuboid):** 62 cuboid ở chế độ Shape cho frame 3–7 (13 khối ở frame 3–4, 12 khối ở frame 5–7). Gồm 2 Car đỗ bên phải, 1 Van và 1 Cyclist đi ngược chiều, 9 Pedestrian (nhóm 5 người bên trái cách khoảng 12–14 m, 2 người bên phải, 2 người ở xa khoảng 34 m). Người đi bộ ở mép trái ảnh ra khỏi khung sau frame 4 nên chỉ gán ở frame 3–4. Trước khi xuất đã xóa 5 khối thừa lơ lửng ở frame 3. Ghi 9 ca khó vào `QUYET_DINH.md` (xe buýt, cây, xe đạp dựng, nhóm người đi sát nhau, vật sát ngưỡng 40 m, đáy khối, phạm vi camera…).
-- **Kiểm chéo & sửa lỗi:** _(chưa thực hiện: chờ Hưng đẩy `nop_bai/p1/3.json`)_
-- **Phase 2 (tracking & `gid`):** Nối 62 khối thành 13 Track trên task `P2`. Mỗi Track giữ nguyên lớp và kích thước theo keyframe đầu. Track người đi bộ rời khung được đặt Outside ở frame 5. _(Còn lại: điền `gid` theo `SO_ID.csv` sau khi nhận số ở frame 3 từ Long.)_
-- **Công cụ AI:** Theo cho phép của Coach, có dùng AI (Claude) hỗ trợ xuất backup, dọn khối thừa và gợi ý nối Track (ghép theo lớp và vị trí dự đoán giữa hai frame liên tiếp). Kết quả được tự rà lại trên CVAT bằng **Color by → Instance**.
+- **Hiệu chỉnh (frame 0 và 12):** Ghi các quy ước nhóm chốt sau buổi so frame 0 và 12 vào `QUYET_DINH.md` (9 mục): không gán xe buýt (#1, còn chờ nhóm biểu quyết); cụm điểm cao giữa dãy xe đỗ là cây, không gán (#2); xe đạp dựng không người không gán (#3); nhóm đi bộ sát nhau gán mỗi người một khối (#4, #7); vật sát ngưỡng 40 m vẫn gán và đặt `uncertain = có` (#5); không gán khi dưới 10 điểm LiDAR hoặc quá 40 m (#6); đáy khối đặt theo mặt đường/vỉa hè (#8); chỉ gán vật trong tầm camera trước (#9).
+- **Phase 1 (cuboid):** 62 cuboid chế độ Shape cho frame 3–7 (13 khối ở frame 3–4, 12 khối ở frame 5–7), `gid` để trống:
+  - 2 `Car` đỗ bên trái (một xe đuôi quay về xe ghi hình, một xe đầu quay về xe ghi hình);
+  - 1 `Van` xanh đi ngược chiều, ở frame 3 cách ~39,5 m nên đặt `uncertain = có` theo quyết định #5;
+  - 1 `Cyclist` đi ngược chiều làn trái;
+  - 9 `Pedestrian`: nhóm 5 người đi cùng chiều bên phải (người ngoài cùng ra khỏi khung ảnh sau frame 4, frame 3 đặt `truncated = có`), 2 người trên vỉa hè trái sau dãy xe đỗ (`occlusion = 1`), 2 người đi ngược chiều ở xa bên phải (~34–35 m).
+- **Kiểm chéo & sửa lỗi (khúc 7–11 của Hưng):** Đối chiếu bản gốc `nop_bai/p1/goc/3.json` và `nop_bai/p2/goc/3.json` với khúc của tôi tại frame gối 7 (cùng tiêu chí với `tools/ghep.py`):
+  - Phase 1: 11 sai khác. 1 khối `Truck` cho xe buýt ở cả frame 7–11, trái với quyết định #1 đang áp dụng tạm; 7 khối `Pedestrian` lệch kích thước quá 15%; 1 `Car` ở xa (x ≈ 40 m) và 1 `Pedestrian` (x ≈ 34 m) chỉ Hưng gán; 1 `Pedestrian` (x ≈ 14,1, y ≈ −7,4) chỉ tôi gán. Đã ghi vào `KIEM_CHEO.md`; `nop_bai/p1/` đã khoá sau mốc `Phase 1` nên không sửa tệp.
+  - Phase 2: 0 sai khác tại frame 7 (cùng `gid`, lớp, kích thước, hướng); bản Phase 2 của Hưng không còn khối `Truck`.
+- **Phase 2 (tracking & `gid`):** 13 Track trên khúc 3–7, lưu tại `nop_bai/p2/2.json` (bản gốc `nop_bai/p2/goc/2.json`):
+  - Nhận đủ 13 `gid` (1–13) từ Long tại frame 3, không cấp số mới vì mọi vật trong khúc đều đã có mặt ở frame 3; chuyển tiếp các `gid` này cho Hưng tại frame 7.
+  - Mỗi Track giữ nguyên lớp và kích thước; `gid 4` (người ngoài cùng nhóm 5 người) đặt Outside ở frame 5 khi rời khung ảnh.
+  - Ghép thử cả 5 tệp bằng `tools/ghep.py --track`: không có sai khác `gid` tại frame gối 3 và 7.
 
 ## 4. Bằng chứng
 
 - Bản gốc cá nhân: `nop_bai/p1/goc/2.json`, `nop_bai/p2/goc/2.json`
 - Bản sau sửa: `nop_bai/p1/2.json`, `nop_bai/p2/2.json`
-- Ghi nhận khác: `QUYET_DINH.md`, `SO_ID.csv`, `KIEM_CHEO.md`
+- Ghi nhận khác: `QUYET_DINH.md`, `SO_ID.csv` (`gid` 1–13 trong khúc 3–7), `KIEM_CHEO.md`
 
 ## 5. Tự đánh giá và bài học rút ra
 
-_(Ngọc tự viết)_
+Khúc 3–7 của tôi khớp hoàn toàn với Long ở frame 3 và với cả nhóm ở Phase 2. Tuy nhiên frame gối 7 với Hưng còn 11 sai khác ở Phase 1, phần lớn đến từ hai việc tôi giữ guideline nhưng chưa chốt dứt điểm: quyết định #1 về xe buýt vẫn chỉ là "đề xuất", nên Hưng tạm gán `Truck`; và nhóm chưa có kích thước chuẩn cho `Pedestrian`, nên các khối người lệch trên 15%. Bài học: người giữ guideline cần chốt và thông báo các ca khó ngay sau buổi hiệu chỉnh, kèm kích thước tham chiếu cụ thể, và chạy `tools/ghep.py` đối chiếu frame gối sớm (trước mốc `Phase 1`) để còn thời gian sửa.
